@@ -569,36 +569,23 @@ class RewardsRuntime extends Plugin {
     }
 
     private void sendDiscord(String messageKey, Player player, long amount) {
-        if (s.discordRewardsChannelId == 0 || !DiscordConnect.isDiscordAvailable()) {
-            return;
-        }
-        String lang = DiscordConnect.botLang();
-        if (lang == null || lang.isBlank()) {
-            lang = "en";
-        }
-        String message = t.get(messageKey, lang)
-                .replace("PH_PLAYER", discordPlayerLabel(player))
-                .replace("PH_AMOUNT", Long.toString(amount));
-        DiscordConnect.sendDiscordMessage(message, s.discordRewardsChannelId);
+        s.eventLogs.publish(messageKey, () -> de.omegazirkel.risingworld.tools.bridge.AuditEvent.create(player,
+                de.omegazirkel.risingworld.tools.bridge.EventMessage.localized(t, messageKey, java.util.Map.of(
+                        "PH_PLAYER", player.getName(), "PH_AMOUNT", Long.toString(amount))),
+                messageKey, "oz-rewards", "rewards"));
     }
 
     private void sendSectorDiscoveryDiscord(Player player, long amount, int sectorX, int sectorY, String region) {
-        if (s.discordRewardsChannelId == 0 || !DiscordConnect.isDiscordAvailable()) {
-            return;
-        }
-        String lang = DiscordConnect.botLang();
-        if (lang == null || lang.isBlank()) {
-            lang = "en";
-        }
-        String localizedRegion = "Unknown".equalsIgnoreCase(region) ? t.get("tc.region.unknown", lang) : region;
         String key = amount > 0 ? "tc.discord.sector.first.discovery" : "tc.discord.sector.first.discovery_unpaid";
-        String message = t.get(key, lang)
-                .replace("PH_PLAYER", discordPlayerLabel(player))
-                .replace("PH_AMOUNT", Long.toString(amount))
-                .replace("PH_SECTOR_X", Integer.toString(sectorX))
-                .replace("PH_SECTOR_Y", Integer.toString(sectorY))
-                .replace("PH_REGION", localizedRegion);
-        DiscordConnect.sendDiscordMessage(message, s.discordRewardsChannelId);
+        s.eventLogs.publish(key, () -> de.omegazirkel.risingworld.tools.bridge.AuditEvent.create(player,
+                de.omegazirkel.risingworld.tools.bridge.EventMessage.localizedWithMessages(t, key, java.util.Map.of(
+                        "PH_PLAYER", de.omegazirkel.risingworld.tools.bridge.EventMessage.literal(player.getName()),
+                        "PH_AMOUNT", de.omegazirkel.risingworld.tools.bridge.EventMessage.literal(Long.toString(amount)),
+                        "PH_SECTOR_X", de.omegazirkel.risingworld.tools.bridge.EventMessage.literal(Integer.toString(sectorX)),
+                        "PH_SECTOR_Y", de.omegazirkel.risingworld.tools.bridge.EventMessage.literal(Integer.toString(sectorY)),
+                        "PH_REGION", "Unknown".equalsIgnoreCase(region)
+                                ? de.omegazirkel.risingworld.tools.bridge.EventMessage.localized(t, "tc.region.unknown", java.util.Map.of())
+                                : de.omegazirkel.risingworld.tools.bridge.EventMessage.literal(region))), key, "oz-rewards", "discovery"));
     }
 
     private static String discordPlayerLabel(Player player) {

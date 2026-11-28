@@ -182,7 +182,35 @@
       }
     },
     "setting": {
-      "discordrewardsthreadtopic": {"label": "Rewards thread", "desc": "Blank uses the plugin display name. The same channel and thread name reuse one thread."},
+      "eventlogs": {
+        "label": "Event logs",
+        "desc": "Choose which events this plugin reports.",
+        "tc.discord.login.reward": {
+          "label": "Daily login reward"
+        },
+        "tc.discord.enemy.npc.reward": {
+          "label": "Enemy NPC reward"
+        },
+        "tc.discord.animal.reward": {
+          "label": "Aggressive animal reward"
+        },
+        "tc.discord.lightning.reward": {
+          "label": "Lightning reward"
+        },
+        "tc.discord.orbit.reward": {
+          "label": "Orbit reward"
+        },
+        "tc.discord.hell.reward": {
+          "label": "Hell reward"
+        },
+        "tc.discord.sector.first.discovery": {
+          "label": "Paid sector discovery"
+        },
+        "tc.discord.sector.first.discovery_unpaid": {
+          "label": "Unpaid sector discovery"
+        }
+      },
+
       "aggressiveanimalkill": {
         "enabled": {
           "desc": "Enables aggressive animal kill rewards.",
@@ -221,14 +249,8 @@
           "label": "Daily login streak limit"
         }
       },
-      "discordrewardschannelid": {
-        "desc": "Discord channel id for reward announcements; 0 disables Discord reward messages.",
-        "label": "Discord rewards channel"
-      },
-      "discord": {
-        "desc": "Optional Discord reward announcements.",
-        "label": "Discord"
-      },
+
+
       "enemynpckill": {
         "definitionnames": {
           "desc": "Comma-separated definition-name fragments treated as rewardable enemies.",

@@ -32,9 +32,7 @@ public final class DiscordConnect extends DiscordBridge {
 
     public static void sendDiscordMessage(String message, long channelId) {
         if (bridge != null) {
-            String override = PluginSettings.getInstance().discordRewardsThreadTopic;
-            bridge.sendTextMessage(message, channelId, null,
-                    override == null || override.isBlank() ? displayName : override.trim());
+            bridge.sendTextMessage(message, channelId, null, displayName);
         }
     }
 }

@@ -1,4 +1,14 @@
 {
+  "eventLogs": {
+    "tc.discord.login.reward.enabled": true,
+    "tc.discord.enemy.npc.reward.enabled": true,
+    "tc.discord.animal.reward.enabled": true,
+    "tc.discord.lightning.reward.enabled": true,
+    "tc.discord.orbit.reward.enabled": true,
+    "tc.discord.hell.reward.enabled": true,
+    "tc.discord.sector.first.discovery.enabled": true,
+    "tc.discord.sector.first.discovery_unpaid.enabled": true
+  },
   "aggressiveAnimalKill": {
     "enabled": "true"
   },
@@ -8,8 +18,6 @@
     "factor": "1.10",
     "streakLimit": "7"
   },
-  "discordRewardsChannelId": "0",
-  "discordRewardsThreadTopic": "",
   "enemyNpcKill": {
     "enabled": "true"
   },

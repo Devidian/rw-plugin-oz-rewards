@@ -182,7 +182,35 @@
       }
     },
     "setting": {
-      "discordrewardsthreadtopic": {"label": "Belohnungen-Thread", "desc": "Leer verwendet den Plugin-Namen. Gleicher Kanal und Thread-Titel nutzen denselben Thread."},
+      "eventlogs": {
+        "label": "Ereignisprotokolle",
+        "desc": "Wähle die Ereignisse, die dieses Plugin meldet.",
+        "tc.discord.login.reward": {
+          "label": "Tägliche Anmeldebelohnung"
+        },
+        "tc.discord.enemy.npc.reward": {
+          "label": "Belohnung für feindlichen NPC"
+        },
+        "tc.discord.animal.reward": {
+          "label": "Belohnung für aggressives Tier"
+        },
+        "tc.discord.lightning.reward": {
+          "label": "Blitzbelohnung"
+        },
+        "tc.discord.orbit.reward": {
+          "label": "Orbitbelohnung"
+        },
+        "tc.discord.hell.reward": {
+          "label": "Höllenbelohnung"
+        },
+        "tc.discord.sector.first.discovery": {
+          "label": "Bezahlte Sektorentdeckung"
+        },
+        "tc.discord.sector.first.discovery_unpaid": {
+          "label": "Unbezahlte Sektorentdeckung"
+        }
+      },
+
       "aggressiveanimalkill": {
         "enabled": {
           "desc": "Aktiviert Belohnungen für Kills aggressiver Tiere.",
@@ -221,14 +249,8 @@
           "label": "Limit für tägliche Login-Serie"
         }
       },
-      "discordrewardschannelid": {
-        "desc": "Discord-Kanal-ID für Belohnungsankündigungen; 0 deaktiviert Discord-Belohnungsmeldungen.",
-        "label": "Discord-Belohnungskanal"
-      },
-      "discord": {
-        "desc": "Optionale Discord-Belohnungsankündigungen.",
-        "label": "Discord-Ankündigungen"
-      },
+
+
       "enemynpckill": {
         "definitionnames": {
           "desc": "Kommagetrennte Definitionsnamen-Fragmente, die als belohnbare Gegner gelten.",

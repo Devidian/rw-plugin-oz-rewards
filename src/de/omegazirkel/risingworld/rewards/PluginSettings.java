@@ -52,9 +52,12 @@ public class PluginSettings {
     public double sectorDiscoveryFirstDiscovererMultiplier = 2.0;
     public String sectorDiscoveryMessageType = "yell";
     public int sectorDiscoveryRegionDelaySeconds = 10;
-    public long discordRewardsChannelId = 0;
-    public String discordRewardsThreadTopic = "";
     public boolean sendPluginWelcome = false;
+    public final de.omegazirkel.risingworld.tools.settings.EventLogSettings eventLogs =
+            new de.omegazirkel.risingworld.tools.settings.EventLogSettings(
+                    "tc.discord.login.reward", "tc.discord.enemy.npc.reward", "tc.discord.animal.reward",
+                    "tc.discord.lightning.reward", "tc.discord.orbit.reward", "tc.discord.hell.reward",
+                    "tc.discord.sector.first.discovery", "tc.discord.sector.first.discovery_unpaid");
 
     private static OZLogger logger() {
         return Rewards.logger();
@@ -128,9 +131,8 @@ public class PluginSettings {
                     .trim();
             sectorDiscoveryRegionDelaySeconds = Math.max(0,
                     integer(settings, "sectorDiscovery.regionDelaySeconds", sectorDiscoveryRegionDelaySeconds));
-            discordRewardsChannelId = lng(settings, "discordRewardsChannelId", discordRewardsChannelId);
-            discordRewardsThreadTopic = settings.getProperty("discordRewardsThreadTopic", "");
             sendPluginWelcome = bool(settings, "sendPluginWelcome", sendPluginWelcome);
+            eventLogs.load(settings::getProperty);
             logger().info(plugin.getName() + " Plugin settings loaded");
         } catch (IOException ex) {
             logger().error("IOException on initSettings: " + ex.getMessage());
@@ -139,7 +141,7 @@ public class PluginSettings {
     }
 
     public List<AdminSettingsEntry> adminSettingsEntries() {
-        return List.of(
+        List<AdminSettingsEntry> entries = new java.util.ArrayList<>(List.of(
                 AdminSettingsEntry.group("general", "General", "Welcome behavior."),
                 entry("sendPluginWelcome", "Welcome message", "Shows a short Rewards message when a player joins.",
                         sendPluginWelcome, "false", AdminSettingsType.BOOLEAN),
@@ -203,13 +205,9 @@ public class PluginSettings {
                         List.of("yell", "chat")),
                 entry("sectorDiscovery.regionDelaySeconds", "Region delay in seconds",
                         "Delay before resolving and announcing a discovered sector's region.",
-                        sectorDiscoveryRegionDelaySeconds, "10", AdminSettingsType.INTEGER),
-                AdminSettingsEntry.group("discord", "Discord", "Optional Discord reward announcements."),
-                entry("discordRewardsChannelId", "Discord rewards channel",
-                        "Discord channel id for reward announcements; 0 disables Discord reward messages.",
-                        discordRewardsChannelId, "0", AdminSettingsType.STRING),
-                entry("discordRewardsThreadTopic", "Discord rewards thread",
-                        "Blank uses the plugin display name.", discordRewardsThreadTopic, "", AdminSettingsType.STRING));
+                        sectorDiscoveryRegionDelaySeconds, "10", AdminSettingsType.INTEGER)));
+        entries.addAll(eventLogs.entries(settingsPath()));
+        return entries;
     }
 
     private AdminSettingsEntry entry(String key, String label, String description, Object value, String defaultValue,

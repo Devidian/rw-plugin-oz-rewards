@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+## [0.6.0] - 2026-11-28 | OZ Events integration
+
+- Reward and discovery events are available through OZ Events with per-event controls. Previous Discord event channel settings are ignored.
+- Requires OZ Tools 0.31.0 or later. OZ Events is optional.
+
 ## [0.5.3] - 2026-11-27 | OZ Rewards payout recovery
 
 - Sector discovery eligibility survives Wallet outages and reloads. Confirmed payouts are recorded once. Uncertain payments stay pending for review to prevent duplicate deposits.

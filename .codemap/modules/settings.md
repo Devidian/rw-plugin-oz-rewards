@@ -9,6 +9,6 @@ Configure rules and manage player-facing notifications.
 
 - [`PluginSettings`](../../src/de/omegazirkel/risingworld/rewards/PluginSettings.java) — reward settings.
 - [`RewardManagementOverlay`](../../src/de/omegazirkel/risingworld/rewards/RewardManagementOverlay.java) — management UI.
-- [`DiscordConnect`](../../src/de/omegazirkel/risingworld/rewards/DiscordConnect.java) — optional Discord adapter.
+- [`RewardsRuntime`](../../src/de/omegazirkel/risingworld/RewardsRuntime.java) — publishes structured reward events.
 - [Tests](../../src-test/de/omegazirkel/risingworld/rewards/) cover repository behavior. Verify relevant scenarios before implementing changes.
 - [Repository index](../README.md) and [settings defaults](../../src/settings.default.json).
