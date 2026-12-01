@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+## [0.6.1] - 2026-12-01 | Rising World 0.9.4
+
+- Update the provided Rising World Plugin API to 0.9.4.
+
+
 ## [0.6.0] - 2026-11-28 | OZ Events integration
 
 - Reward and discovery events are available through OZ Events with per-event controls. Previous Discord event channel settings are ignored.
