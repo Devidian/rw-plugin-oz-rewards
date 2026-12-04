@@ -1,5 +1,8 @@
 {
   "tc": {
+    "tooltip": {
+      "edit_reward": "Belohnung bearbeiten"
+    },
     "btn": {
       "off": "Aus",
       "on": "An"

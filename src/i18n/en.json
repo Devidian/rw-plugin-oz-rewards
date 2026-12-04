@@ -1,5 +1,8 @@
 {
   "tc": {
+    "tooltip": {
+      "edit_reward": "Edit reward"
+    },
     "btn": {
       "off": "Off",
       "on": "On"

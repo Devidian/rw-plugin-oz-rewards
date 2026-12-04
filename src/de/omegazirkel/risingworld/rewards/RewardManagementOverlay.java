@@ -52,6 +52,7 @@ public final class RewardManagementOverlay extends BasePluginOverlay {
                     UILabel idLabel = new UILabel(Short.toString(value.id));
                     UILabel rewardLabel = new UILabel(Long.toString(Rewards.killRewardCatalog().reward(value.id)));
                     AdvancedButton edit = AdvancedButtonFactory.defaultButton("✎", event -> edit(value));
+                    edit.setTextTooltip(t().get("tc.tooltip.edit_reward", uiPlayer));
                     edit.setPivot(Pivot.UpperLeft);
                     edit.setSize(38, 25, false);
                     table.addRow(new TableRow(Arrays.asList(new TableCell(nameLabel, 48f),

@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+## [0.6.2] - 2026-12-04 | Localized tooltips
+
+- Localized tooltips identify the reward editing action.
+- Requires OZ Tools 0.31.3 or later.
+
 ## [0.6.1] - 2026-12-01 | Rising World 0.9.4
 
 - Update the provided Rising World Plugin API to 0.9.4.
