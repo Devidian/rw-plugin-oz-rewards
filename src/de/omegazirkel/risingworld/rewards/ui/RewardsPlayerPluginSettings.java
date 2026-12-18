@@ -4,6 +4,7 @@ import de.omegazirkel.risingworld.Rewards;
 import de.omegazirkel.risingworld.tools.I18n;
 import de.omegazirkel.risingworld.tools.ui.BasePlayerPluginSettingsPanel;
 import de.omegazirkel.risingworld.tools.ui.OZUIElement;
+import de.omegazirkel.risingworld.tools.ui.InventoryOverlayPanel;
 import de.omegazirkel.risingworld.tools.ui.PlayerPluginSettings;
 import de.omegazirkel.risingworld.tools.ui.PluginShortcutVisibility;
 import net.risingworld.api.objects.Player;
@@ -29,7 +30,7 @@ public class RewardsPlayerPluginSettings extends PlayerPluginSettings {
             @Override
             protected void redrawContent() {
                 flexWrapper.removeAllChilds();
-                flexWrapper.addChild(booleanSetting(uiPlayer, shortcutKey(), "tc.label.rewards.shortcut"));
+                flexWrapper.addChild(booleanSetting(uiPlayer, shortcutKey(), "tc.label.rewards.shortcut", false));
                 flexWrapper.addChild(booleanSetting(uiPlayer, NOTIFY_LOGIN_KEY, "tc.label.notify.login"));
                 flexWrapper.addChild(booleanSetting(uiPlayer, NOTIFY_ENEMY_NPC_KILL_KEY,
                         "tc.label.notify.enemy.npc.kill"));
@@ -57,6 +58,7 @@ public class RewardsPlayerPluginSettings extends PlayerPluginSettings {
                             : Rewards.playerSettings.getBoolean(uiPlayer.getDbID(), key).orElse(defaultValue));
                     if (Rewards.playerSettings != null) {
                         Rewards.playerSettings.setBoolean(uiPlayer.getDbID(), key, nextValue);
+                        if (shortcutKey().equals(key)) InventoryOverlayPanel.refreshAllVisible();
                     }
                     redrawContent();
                 }, t().get("tc.btn.off", uiPlayer), t().get("tc.btn.on", uiPlayer)));
@@ -66,8 +68,8 @@ public class RewardsPlayerPluginSettings extends PlayerPluginSettings {
     }
 
     public static boolean shortcutVisible(Player player) {
-        return Rewards.playerSettings == null
-                || Rewards.playerSettings.getBoolean(player.getDbID(), shortcutKey()).orElse(true);
+        return player != null && Rewards.playerSettings != null
+                && Rewards.playerSettings.getBoolean(player.getDbID(), shortcutKey()).orElse(false);
     }
 
     private static String shortcutKey() {

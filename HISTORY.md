@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+## [0.6.3] - 2026-12-18
+
+- The Rewards shortcut is hidden by default. Existing preferences are preserved.
+- Requires Rising World 0.9.4.5 and OZ Tools 0.37.0.
+
 ## [0.6.2] - 2026-12-04 | Localized tooltips
 
 - Localized tooltips identify the reward editing action.

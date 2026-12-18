@@ -1,3 +1,6 @@
 [2026-12-01 10:09:00] DEBUG OZ.Rewards - 🪲 Logger initialized: OZ.Rewards using config: jar:file:/home/maik/.tmp/rising-world-094.0tW9iD/m2/com/github/devidian/rw-plugin-oz-tools/0.31.0/rw-plugin-oz-tools-0.31.0.jar!/oz-log4j2.xml
 [2026-12-01 10:09:00] WARN  OZ.Rewards - Wallet outcome unknown for sector reward 0441c27b-9453-47bd-8b39-bf476bdeaaf4. Review the Wallet ledger before resolving the claim.
 [2026-12-01 10:09:00] ERROR OZ.Rewards - Sector reward 146d667e-a209-4038-88fa-ad35bc785348 requires review: [SQLITE_CONSTRAINT_TRIGGER]  A RAISE function within a trigger fired, causing the SQL statement to abort (fixture receipt failure)
+[2026-12-18 13:26:49] DEBUG OZ.Rewards - 🪲 Logger initialized: OZ.Rewards using config: jar:file:/tmp/maint-m2/com/github/devidian/rw-plugin-oz-tools/0.37.0/rw-plugin-oz-tools-0.37.0.jar!/oz-log4j2.xml
+[2026-12-18 13:26:49] WARN  OZ.Rewards - Wallet outcome unknown for sector reward 7cbf8758-e2dc-4527-a0ba-2d7f94171ddf. Review the Wallet ledger before resolving the claim.
+[2026-12-18 13:26:49] ERROR OZ.Rewards - Sector reward 08048cfd-08ca-4e0d-b042-00353078c909 requires review: [SQLITE_CONSTRAINT_TRIGGER]  A RAISE function within a trigger fired, causing the SQL statement to abort (fixture receipt failure)

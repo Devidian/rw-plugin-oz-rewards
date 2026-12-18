@@ -1,6 +1,8 @@
 # OZ Rewards
 
-**Build baseline:** JDK 25 (`--release 25`) and the bundled Rising World PluginAPI 0.9.4 JAR.
+Requires Rising World 0.9.4.5 and OZ Tools 0.37.0. The Rewards shortcut is hidden by default. Existing preferences are preserved.
+
+**Build baseline:** JDK 25 (`--release 25`) and the bundled Rising World PluginAPI 0.9.4.5 JAR.
 
 Sector discovery messages use the world region name at the player position, including Arctic, instead of the local biome name.
 
@@ -141,7 +143,7 @@ package; ZIP assembly also excludes stale legacy settings and translations.
 
 ## OZ Events integration
 
-Event reports use the optional OZ Events provider. Install OZ Tools 0.31.0 or later before installing this plugin.
+Event reports use the optional OZ Events provider. Install OZ Tools 0.37.0 or later before installing this plugin.
 Gameplay continues when OZ Events is absent. Existing Discord event channel and thread
 settings no longer route these reports. Configure the event language, retention and
 optional Discord forwarding in OZ Events. Forwarding is disabled by default and
