@@ -1,5 +1,6 @@
 # PLANS.md
 
+- [ ] Verify animal and bandit payouts and penalties in explicit and default currencies, including unavailable Wallet and unknown codes, on Development.
 - [ ] Validate the next-300926 change on Development with a controlled player check.
 
 Planning is stored in repository-local docs.

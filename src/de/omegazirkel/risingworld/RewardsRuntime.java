@@ -291,18 +291,21 @@ class RewardsRuntime extends Plugin {
             String discordMessageKey, String notificationKey) {
         String reason = t.get("tc.reason.npc.kill", player)
                 .replace("PH_NPC_TYPE", npcTypeName(npc, definitionName));
+        String assignment = killRewardCatalog.currency(npc.getTypeID());
+        String currency = Wallet.resolveCurrency(assignment);
+        if (currency == null) return;
         long applied = reward;
         if (reward < 0) {
-            applied = -Math.min(Math.max(0L, Wallet.balanceDefault(player.getDbID())),
+            applied = -Math.min(Math.max(0L, Wallet.balance(player.getDbID(), currency)),
                     reward == Long.MIN_VALUE ? Long.MAX_VALUE : -reward);
-            if (applied == 0 || !Wallet.isSuccess(Wallet.withdrawDefault(player.getDbID(), -applied, reason, PLUGIN_IDENTIFIER))) return;
-        } else if (!depositReward(player, reward, reason)) return;
+        }
+        if (!Wallet.applyKillReward(player.getDbID(), applied, reason, currency, PLUGIN_IDENTIFIER)) return;
 
         if (isPlayerNotificationEnabled(player, notificationKey)) {
             player.sendTextMessage(t.get(reward < 0 ? "tc.msg.npc.penalty" : playerMessageKey, player)
-                    .replace("PH_AMOUNT", Long.toString(Math.abs(applied))));
+                    .replace("PH_AMOUNT", Math.abs(applied) + " " + currency));
         }
-        if (reward > 0) sendDiscord(discordMessageKey, player, reward);
+        if (reward > 0) sendDiscord(discordMessageKey, player, reward + " " + currency);
     }
 
     static KillRewardCatalog killRewardCatalog() { return killRewardCatalog; }
@@ -569,9 +572,13 @@ class RewardsRuntime extends Plugin {
     }
 
     private void sendDiscord(String messageKey, Player player, long amount) {
+        sendDiscord(messageKey, player, Long.toString(amount));
+    }
+
+    private void sendDiscord(String messageKey, Player player, String amount) {
         s.eventLogs.publish(messageKey, () -> de.omegazirkel.risingworld.tools.bridge.AuditEvent.create(player,
                 de.omegazirkel.risingworld.tools.bridge.EventMessage.localized(t, messageKey, java.util.Map.of(
-                        "PH_PLAYER", player.getName(), "PH_AMOUNT", Long.toString(amount))),
+                        "PH_PLAYER", player.getName(), "PH_AMOUNT", amount)),
                 messageKey, "oz-rewards", "rewards"));
     }
 

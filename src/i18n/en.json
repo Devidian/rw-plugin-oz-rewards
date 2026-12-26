@@ -38,11 +38,11 @@
     },
     "discord": {
       "animal": {
-        "reward": "PH_PLAYER received PH_AMOUNT coins for killing an aggressive animal."
+        "reward": "PH_PLAYER received PH_AMOUNT for killing an aggressive animal."
       },
       "enemy": {
         "npc": {
-          "reward": "PH_PLAYER received PH_AMOUNT coins for killing an enemy NPC."
+          "reward": "PH_PLAYER received PH_AMOUNT for killing an enemy NPC."
         }
       },
       "hell": {
@@ -93,9 +93,9 @@
       }
     },
     "msg": {
-      "npc": { "penalty": "Kill penalty: PH_AMOUNT coins deducted." },
+      "npc": { "penalty": "Kill penalty: PH_AMOUNT deducted." },
       "animal": {
-        "reward": "Animal hunting reward: \u003ccolor\u003dyellow\u003ePH_AMOUNT\u003c/color\u003e coins."
+        "reward": "Animal hunting reward: \u003ccolor\u003dyellow\u003ePH_AMOUNT\u003c/color\u003e."
       },
       "enemy": {
         "npc": {
@@ -104,7 +104,7 @@
               "reward": "Enemy NPC debug: no reward for NPC typeId\u003d\u003ccolor\u003dyellow\u003ePH_TYPE_ID\u003c/color\u003e, matchName\u003d\u003ccolor\u003dyellow\u003ePH_DEFINITION_NAME\u003c/color\u003e."
             }
           },
-          "reward": "Enemy NPC reward: \u003ccolor\u003dyellow\u003ePH_AMOUNT\u003c/color\u003e coins."
+          "reward": "Enemy NPC reward: \u003ccolor\u003dyellow\u003ePH_AMOUNT\u003c/color\u003e."
         }
       },
       "hell": {
@@ -168,13 +168,17 @@
     },
     "rewards": {
       "manage": {
+        "currency": "Currency",
+        "default": "Default currency",
+        "change": "Change currency",
+        "unavailable": "Wallet or currency unavailable.",
         "title": "Manage",
         "description": "Kill rewards by NPC type",
         "name": "Name",
         "id": "ID",
         "reward": "Reward",
         "action": "Action",
-        "prompt": "Enter reward: 0 removes the entry; negative values are penalties.",
+        "prompt": "Enter reward: 0 disables payout; negative values are penalties.",
         "invalid": "Invalid reward value."
       },
       "info": {

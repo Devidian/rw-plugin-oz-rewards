@@ -38,11 +38,11 @@
     },
     "discord": {
       "animal": {
-        "reward": "PH_PLAYER hat PH_AMOUNT Münzen für ein getötetes aggressives Tier erhalten."
+        "reward": "PH_PLAYER hat PH_AMOUNT für ein getötetes aggressives Tier erhalten."
       },
       "enemy": {
         "npc": {
-          "reward": "PH_PLAYER hat PH_AMOUNT Münzen für einen getöteten Gegner-NPC erhalten."
+          "reward": "PH_PLAYER hat PH_AMOUNT für einen getöteten Gegner-NPC erhalten."
         }
       },
       "hell": {
@@ -93,9 +93,9 @@
       }
     },
     "msg": {
-      "npc": { "penalty": "Strafe für Tötung: PH_AMOUNT Münzen abgezogen." },
+      "npc": { "penalty": "Strafe für Tötung: PH_AMOUNT abgezogen." },
       "animal": {
-        "reward": "Belohnung für Tier-Jagd: \u003ccolor\u003dyellow\u003ePH_AMOUNT\u003c/color\u003e Münzen."
+        "reward": "Belohnung für Tier-Jagd: \u003ccolor\u003dyellow\u003ePH_AMOUNT\u003c/color\u003e."
       },
       "enemy": {
         "npc": {
@@ -104,7 +104,7 @@
               "reward": "Gegner-NPC Debug: keine Belohnung für NPC typeId\u003d\u003ccolor\u003dyellow\u003ePH_TYPE_ID\u003c/color\u003e, matchName\u003d\u003ccolor\u003dyellow\u003ePH_DEFINITION_NAME\u003c/color\u003e."
             }
           },
-          "reward": "Gegner-NPC Belohnung: \u003ccolor\u003dyellow\u003ePH_AMOUNT\u003c/color\u003e Münzen."
+          "reward": "Gegner-NPC Belohnung: \u003ccolor\u003dyellow\u003ePH_AMOUNT\u003c/color\u003e."
         }
       },
       "hell": {
@@ -168,13 +168,17 @@
     },
     "rewards": {
       "manage": {
+        "currency": "Währung",
+        "default": "Standardwährung",
+        "change": "Währung ändern",
+        "unavailable": "Wallet oder Währung nicht verfügbar.",
         "title": "Verwaltung",
         "description": "Belohnungen für Tötungen nach NPC-Typ",
         "name": "Name",
         "id": "ID",
         "reward": "Belohnung",
         "action": "Aktion",
-        "prompt": "Belohnung eingeben: 0 entfernt den Eintrag, negative Werte sind Strafen.",
+        "prompt": "Belohnung eingeben: 0 deaktiviert die Auszahlung, negative Werte sind Strafen.",
         "invalid": "Ungültiger Belohnungswert."
       },
       "info": {

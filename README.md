@@ -1,6 +1,6 @@
 # OZ Rewards
 
-Requires Rising World 0.9.4.5 and OZ Tools 0.37.0. The Rewards shortcut is hidden by default. Existing preferences are preserved.
+Requires Rising World 0.9.4.5 and OZ Tools 0.45.0. The Rewards shortcut is hidden by default. Existing preferences are preserved.
 
 **Build baseline:** JDK 25 (`--release 25`) and the bundled Rising World PluginAPI 0.9.4.5 JAR.
 
@@ -143,9 +143,13 @@ package; ZIP assembly also excludes stale legacy settings and translations.
 
 ## OZ Events integration
 
-Event reports use the optional OZ Events provider. Install OZ Tools 0.37.0 or later before installing this plugin.
+Event reports use the optional OZ Events provider. Install OZ Tools 0.45.0 or later before installing this plugin.
 Gameplay continues when OZ Events is absent. Existing Discord event channel and thread
 settings no longer route these reports. Configure the event language, retention and
 optional Discord forwarding in OZ Events. Forwarding is disabled by default and
 legacy settings do not enable it. Discord Connect 0.25.2 or later provides the optional threaded transport.
 Per-event switches in this plugin's admin settings are enabled by default. Disabling a switch stops that event report while preserving gameplay.
+
+## Currency selection
+
+Administrators can select a currency per NPC type in the kill reward table, including bandits and other non-animal NPCs. The optional `currency` string in `killrewards.[worldname].json` applies to positive payouts and negative penalties. An omitted or empty value follows the current Wallet default. An unknown code blocks the transaction. Install updated OZ Tools and Wallet first.

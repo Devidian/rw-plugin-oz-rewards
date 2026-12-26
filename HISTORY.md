@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+## [0.7.0] - 2026-12-26
+
+- Add a currency selector for all NPC kill rewards and penalties.
+
 ## [0.6.3] - 2026-12-18
 
 - The Rewards shortcut is hidden by default. Existing preferences are preserved.

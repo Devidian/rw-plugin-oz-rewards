@@ -40,8 +40,9 @@ public final class RewardManagementOverlay extends BasePluginOverlay {
                 t().get("tc.rewards.manage.name", uiPlayer),
                 t().get("tc.rewards.manage.id", uiPlayer),
                 t().get("tc.rewards.manage.reward", uiPlayer),
+                t().get("tc.rewards.manage.currency", uiPlayer),
                 t().get("tc.rewards.manage.action", uiPlayer)),
-                Arrays.asList(48f, 15f, 20f, 17f));
+                Arrays.asList(34f, 10f, 14f, 31f, 11f));
         table.setScrollBodyHeight(390f);
         Npcs.NpcDefinition[] definitions = Definitions.getAllNpcDefinitions();
         if (definitions != null) Arrays.stream(definitions).filter(value -> value != null)
@@ -55,11 +56,41 @@ public final class RewardManagementOverlay extends BasePluginOverlay {
                     edit.setTextTooltip(t().get("tc.tooltip.edit_reward", uiPlayer));
                     edit.setPivot(Pivot.UpperLeft);
                     edit.setSize(38, 25, false);
-                    table.addRow(new TableRow(Arrays.asList(new TableCell(nameLabel, 48f),
-                            new TableCell(idLabel, 15f), new TableCell(rewardLabel, 20f),
-                            new TableCell(edit, 17f))));
+                    table.addRow(new TableRow(Arrays.asList(new TableCell(nameLabel, 34f),
+                            new TableCell(idLabel, 10f), new TableCell(rewardLabel, 14f),
+                            currencyCell(value), new TableCell(edit, 11f))));
                 });
         body.addChild(table);
+    }
+
+    private TableCell currencyCell(Npcs.NpcDefinition definition) {
+        String code = Rewards.killRewardCatalog().currency(definition.id);
+        String label = code.isBlank() ? t().get("tc.rewards.manage.default", uiPlayer) : code;
+        AdvancedButton button = AdvancedButtonFactory.defaultButton(label, event -> selectCurrency(definition.id, code));
+        button.setTextTooltip(t().get("tc.rewards.manage.change", uiPlayer));
+        button.setPivot(Pivot.UpperLeft);
+        button.setSize(95, 25, true);
+        button.style.height.set(25, net.risingworld.api.ui.style.Unit.Pixel);
+        return new TableCell(button, 31f);
+    }
+
+    private void selectCurrency(int id, String current) {
+        if (!uiPlayer.isAdmin()) return;
+        var wallet = new de.omegazirkel.risingworld.tools.bridge.WalletBridge(plugin);
+        boolean opened = wallet.selectCurrency(uiPlayer, current, true, code -> {
+            if (!uiPlayer.isConnected() || !uiPlayer.isAdmin() || Rewards.killRewardCatalog() == null) return;
+            if (code == null || wallet.resolveCurrency(code) == null) {
+                uiPlayer.sendTextMessage(t().get("tc.rewards.manage.unavailable", uiPlayer));
+                return;
+            }
+            try {
+                Rewards.killRewardCatalog().setCurrency(id, code);
+                rebuild();
+            } catch (IOException ex) {
+                uiPlayer.sendTextMessage(t().get("tc.rewards.manage.invalid", uiPlayer));
+            }
+        }, () -> {});
+        if (!opened) uiPlayer.sendTextMessage(t().get("tc.rewards.manage.unavailable", uiPlayer));
     }
 
     private void edit(Npcs.NpcDefinition definition) {
